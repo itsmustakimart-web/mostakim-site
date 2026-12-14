@@ -33,3 +33,17 @@ main{max-width:42rem;margin:0 auto;padding:0 1.5rem}
 li{margin-bottom:.5rem}
 .block{scroll-margin-top:7rem}
 @media (min-width:38rem){.portrait{width:14rem;height:18.65rem}}
+.feature{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.75rem;padding:3rem 0 3rem}
+.feature .portrait{width:15rem;height:20rem;border-radius:.4rem;box-shadow:0 .75rem 2rem rgba(0,0,0,.18)}
+.feature h1{font-family:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,10vw,4.25rem);line-height:1.1;margin:0 0 .5rem;letter-spacing:.02em}
+.kicker{margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;color:var(--accent);font-weight:600}
+.feature .role{margin:0 0 1.25rem;color:var(--muted)}
+.quote{margin:0 auto 1.75rem;max-width:32rem;font-style:italic;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0}
+.quote cite{display:block;margin-top:.4rem;font-style:normal;color:var(--muted)}
+.actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.chips li{margin:0;border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.25rem 1rem}
+.block h2{text-transform:uppercase;letter-spacing:.14em;font-size:1rem;color:var(--accent)}
+.top nav{gap:1rem}
+@media (min-width:44rem){.feature{flex-direction:row;text-align:left;gap:3rem}.feature .intro{flex:1}.quote{margin-left:0}.actions{justify-content:flex-start}}
