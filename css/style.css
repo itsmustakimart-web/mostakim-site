@@ -28,3 +28,8 @@ main{max-width:42rem;margin:0 auto;padding:0 1.5rem}
 .btn{display:inline-block;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:600;padding:.7rem 1.4rem;border-radius:.5rem}
 .btn:hover{filter:brightness(1.08)}
 .foot{max-width:42rem;margin:0 auto;padding:2rem 1.5rem 3rem;color:var(--muted)}
+.poem{white-space:pre-line;font-family:"Tiro Bangla","Noto Serif Bengali",serif}
+.block a:not(.btn){color:var(--accent)}
+li{margin-bottom:.5rem}
+.block{scroll-margin-top:7rem}
+@media (min-width:38rem){.portrait{width:14rem;height:18.65rem}}
