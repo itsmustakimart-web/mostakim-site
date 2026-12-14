@@ -11,8 +11,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",
 .top nav a:hover{color:var(--accent)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.25rem}
 main{max-width:42rem;margin:0 auto;padding:0 1.5rem}
-.hero{padding:5rem 0 3.5rem}
-.hero h1{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;font-size:clamp(3.4rem,15vw,6rem);line-height:1.1;margin:0 0 .5rem}
+.hero{display:flex;flex-direction:column;gap:1.75rem;padding:3rem 0 3.5rem}
+.portrait{display:block;width:9.5rem;height:12.65rem;object-fit:cover;object-position:top;border-radius:.9rem;border:1px solid var(--line)}
+@media (min-width:38rem){.hero{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:2.5rem;padding:4rem 0 3.5rem}.portrait{width:11rem;height:14.65rem;flex:none}}
+.hero h1{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;font-size:clamp(2.9rem,12vw,4.75rem);line-height:1.1;margin:0 0 .5rem}
 .role{color:var(--accent);font-weight:600;margin:0 0 1.25rem}
 .lead{max-width:34rem;margin:0 0 2rem}
 .block{padding:2.25rem 0;border-top:1px solid var(--line)}
