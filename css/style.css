@@ -47,3 +47,26 @@ li{margin-bottom:.5rem}
 .block h2{text-transform:uppercase;letter-spacing:.14em;font-size:1rem;color:var(--accent)}
 .top nav{gap:1rem}
 @media (min-width:44rem){.feature{flex-direction:row;text-align:left;gap:3rem}.feature .intro{flex:1}.quote{margin-left:0}.actions{justify-content:flex-start}}
+
+/* Bangla readability */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush","SolaimanLipi",system-ui,sans-serif;line-height:1.9;font-kerning:normal;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+.block p,.block li{line-height:1.95}
+.poem{font-family:"Tiro Bangla","Noto Serif Bengali","Kalpurush",serif;font-size:1.2rem;line-height:2.1;max-width:36rem}
+.poem-page .poem{margin:0 0 2rem}
+.poem-title{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.4;margin:0 0 .5rem}
+.poem-meta{color:var(--muted);margin:0 0 1.25rem;font-size:1rem}
+.poem-list{display:grid;gap:1rem;margin:0;padding:0;list-style:none}
+.poem-list li{margin:0}
+.poem-list a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.25rem}
+.poem-list a:hover{border-color:var(--accent)}
+.poem-list .t{display:block;font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-size:1.2rem}
+.poem-list .d{display:block;color:var(--muted);font-size:.95rem}
+.back{display:inline-block;margin:1.5rem 0 0;color:var(--accent)}
+.form{display:grid;gap:1rem;max-width:32rem}
+.form label{display:grid;gap:.35rem;font-weight:600}
+.form input,.form textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.7rem .9rem}
+.form input:focus-visible,.form textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form textarea{min-height:9rem;resize:vertical}
+.form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
