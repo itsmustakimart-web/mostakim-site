@@ -1,15 +1,26 @@
-# মোস্তাকিমের ওয়েবসাইট
+# Mostakim — Dynamic Website Foundation
 
-এটা একটা সাধারণ স্ট্যাটিক সাইট, GitHub Pages-এ ফ্রি চলে।
+A premium Bengali personal website foundation built with Next.js App Router and prepared for Supabase-backed content management.
 
-## ফাইল কোথায় কী
+## Current scope
+- Responsive public-facing portfolio shell
+- Bengali-first editorial design (forest green, warm ivory, muted gold)
+- Initial Admin Dashboard shell at `/admin`
+- Supabase PostgreSQL schema draft in `supabase/schema.sql`
+- Environment variable template in `.env.example`
 
-- `index.html` : পেজের লেখা ও সেকশন
-- `css/style.css` : রং, ফন্ট ও সাজসজ্জা
-- `js/main.js` : কাজের তালিকা
+## Important status
+This is the foundation stage, not a production-ready CMS yet. Admin authentication, server-side authorization, storage policies, content CRUD, contact form protections, and deployment configuration must be completed and tested before the dashboard can manage real content. The SQL deliberately does not create public write access or pretend that an unconfigured admin route is secure.
 
-## নতুন কিছু যোগ করার উপায়
+## Local development
+1. Install Node.js 20.9 or later.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local` and add the Supabase project URL and publishable/anon key.
+4. Run `npm run dev` and open `http://localhost:3000`.
 
-- নতুন কাজ: `js/main.js`-এর `projects` তালিকায় একটা লাইন যোগ করুন।
-- নতুন সেকশন: `index.html`-এ একটা `<section class="block">` কপি করে লেখা বদলান, আর উপরের মেনুতে একটা লিংক বসান।
-- রং বদলাতে: `css/style.css`-এর একদম উপরের `:root` অংশ বদলান।
+## Next implementation milestones
+1. Configure Supabase Auth and an explicit admin role.
+2. Add server-side session validation and admin route protection.
+3. Review and apply RLS policies for admin-only writes.
+4. Add content CRUD for poems, posts, projects and gallery.
+5. Add private message handling, validation, spam protection and deployment.
