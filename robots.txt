@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itsmustakimart-web.github.io/mostakim-site/sitemap.xml

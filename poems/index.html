@@ -24,12 +24,18 @@
 <nav aria-label="Menu">
 <a href="../index.html">হোম</a>
 <a href="index.html">কবিতা</a>
+<a href="../gallery/index.html">গ্যালারি</a>
+<a href="../blog/index.html">ব্লগ</a>
 </nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="থিম পরিবর্তন করুন">◐ থিম</button>
 </header>
 <main>
 <section class="block">
 <h1 class="poem-title">কবিতা</h1>
 <p class="poem-meta">নতুন কবিতা এখানে যোগ হবে।</p>
+<label class="search-label" for="poem-search">কবিতা খুঁজুন</label>
+<input id="poem-search" class="search-input" type="search" placeholder="কবিতার নাম লিখুন…" autocomplete="off">
+<p id="poem-empty" class="empty" hidden>কোনো কবিতা পাওয়া যায়নি।</p>
 <ul class="poem-list" id="poem-list">
 <li><a href="beloved-eternity.html"><span class="t">কবির প্রেমিকাও হোক অনন্ত</span><span class="d">মুসতাকিম</span></a></li>
 </ul>
@@ -37,5 +43,6 @@
 </section>
 </main>
 <footer class="foot"><p>© মুসতাকিম</p></footer>
+<script src="../js/main.js"></script>
 </body>
 </html>
