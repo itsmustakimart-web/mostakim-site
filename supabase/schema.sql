@@ -1,82 +1,25 @@
--- Initial content schema for the Mostakim dynamic website.
--- Apply only after creating a Supabase project and reviewing the policies.
 create extension if not exists pgcrypto;
-
-create table if not exists public.posts (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  slug text not null unique,
-  excerpt text,
-  body text not null default '',
-  status text not null default 'draft' check (status in ('draft','published')),
-  published_at timestamptz,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create table if not exists public.poems (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  slug text not null unique,
-  body text not null,
-  category text,
-  status text not null default 'draft' check (status in ('draft','published')),
-  published_at timestamptz,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create table if not exists public.projects (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  slug text not null unique,
-  summary text,
-  description text,
-  project_url text,
-  cover_image text,
-  status text not null default 'draft' check (status in ('draft','published')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create table if not exists public.gallery_items (
-  id uuid primary key default gen_random_uuid(),
-  title text not null,
-  image_path text not null,
-  alt_text text not null default '',
-  caption text,
-  sort_order integer not null default 0,
-  is_published boolean not null default false,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.contact_messages (
-  id uuid primary key default gen_random_uuid(),
-  sender_name text not null,
-  sender_email text not null,
-  message text not null,
-  is_read boolean not null default false,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.site_settings (
-  key text primary key,
-  value jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.posts enable row level security;
-alter table public.poems enable row level security;
-alter table public.projects enable row level security;
-alter table public.gallery_items enable row level security;
-alter table public.contact_messages enable row level security;
-alter table public.site_settings enable row level security;
-
--- Public visitors can read published content only.
-create policy "Public can read published posts" on public.posts for select using (status = 'published');
-create policy "Public can read published poems" on public.poems for select using (status = 'published');
-create policy "Public can read published projects" on public.projects for select using (status = 'published');
-create policy "Public can read published gallery items" on public.gallery_items for select using (is_published = true);
-
--- No public write policies are created. Admin write policies will be added
--- only after the admin identity/role model is configured and verified.
+create table if not exists public.admin_users(user_id uuid primary key references auth.users(id) on delete cascade,created_at timestamptz not null default now());
+create table if not exists public.posts(id uuid primary key default gen_random_uuid(),title text not null,slug text not null unique,excerpt text,body text not null default '',status text not null default 'draft' check(status in('draft','published')),published_at timestamptz,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.poems(id uuid primary key default gen_random_uuid(),title text not null,slug text not null unique,body text not null,category text,status text not null default 'draft' check(status in('draft','published')),published_at timestamptz,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.projects(id uuid primary key default gen_random_uuid(),title text not null,slug text not null unique,summary text,description text,project_url text,cover_image text,status text not null default 'draft' check(status in('draft','published')),created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.gallery_items(id uuid primary key default gen_random_uuid(),title text not null,image_path text not null,alt_text text not null default '',caption text,sort_order integer not null default 0,is_published boolean not null default false,created_at timestamptz not null default now());
+create table if not exists public.contact_messages(id uuid primary key default gen_random_uuid(),sender_name text not null,sender_email text not null,message text not null,is_read boolean not null default false,created_at timestamptz not null default now());
+create table if not exists public.site_settings(key text primary key,value jsonb not null default '{}'::jsonb,updated_at timestamptz not null default now());
+create or replace function public.is_site_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admin_users where user_id=(select auth.uid())); $$;
+revoke all on function public.is_site_admin() from public; grant execute on function public.is_site_admin() to authenticated;
+alter table public.admin_users enable row level security; alter table public.posts enable row level security; alter table public.poems enable row level security; alter table public.projects enable row level security; alter table public.gallery_items enable row level security; alter table public.contact_messages enable row level security; alter table public.site_settings enable row level security;
+drop policy if exists "Admins read own record" on public.admin_users; create policy "Admins read own record" on public.admin_users for select to authenticated using(user_id=(select auth.uid()));
+drop policy if exists "Public read published posts" on public.posts; create policy "Public read published posts" on public.posts for select to anon,authenticated using(status='published');
+drop policy if exists "Admins manage posts" on public.posts; create policy "Admins manage posts" on public.posts for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+drop policy if exists "Public read published poems" on public.poems; create policy "Public read published poems" on public.poems for select to anon,authenticated using(status='published');
+drop policy if exists "Admins manage poems" on public.poems; create policy "Admins manage poems" on public.poems for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+drop policy if exists "Public read published projects" on public.projects; create policy "Public read published projects" on public.projects for select to anon,authenticated using(status='published');
+drop policy if exists "Admins manage projects" on public.projects; create policy "Admins manage projects" on public.projects for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+drop policy if exists "Public read published gallery" on public.gallery_items; create policy "Public read published gallery" on public.gallery_items for select to anon,authenticated using(is_published=true);
+drop policy if exists "Admins manage gallery" on public.gallery_items; create policy "Admins manage gallery" on public.gallery_items for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+drop policy if exists "Admins manage messages" on public.contact_messages; create policy "Admins manage messages" on public.contact_messages for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+drop policy if exists "Public read settings" on public.site_settings; create policy "Public read settings" on public.site_settings for select to anon,authenticated using(true);
+drop policy if exists "Admins manage settings" on public.site_settings; create policy "Admins manage settings" on public.site_settings for all to authenticated using((select public.is_site_admin())) with check((select public.is_site_admin()));
+-- After creating the first Supabase Auth user, manually add its UUID:
+-- insert into public.admin_users(user_id) values ('AUTH_USER_UUID');

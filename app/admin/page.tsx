@@ -1,18 +1,3 @@
-import Link from "next/link";
-
-export const metadata = { title: "Admin Dashboard" };
-
-export default function AdminPage() {
-  return (
-    <main className="admin-shell">
-      <Link className="admin-back" href="/">← ওয়েবসাইটে ফিরে যান</Link>
-      <p className="eyebrow">CONTENT MANAGEMENT</p>
-      <h1>Admin <em>Dashboard</em></h1>
-      <p className="admin-intro">এটি ড্যাশবোর্ডের প্রাথমিক কাঠামো। Supabase Authentication ও Row Level Security যুক্ত না হওয়া পর্যন্ত এখানে কোনো সংবেদনশীল তথ্য বা সম্পাদনার সুবিধা সক্রিয় করা হয়নি।</p>
-      <div className="admin-notice"><strong>পরবর্তী ধাপ</strong><span>Supabase project configuration, secure admin sign-in, database tables এবং content management actions.</span></div>
-      <div className="admin-grid">
-        {["কবিতা ও লেখা", "ব্লগ পোস্ট", "প্রজেক্ট", "গ্যালারি", "বার্তা", "সাইট সেটিংস"].map((item, i) => <div className="admin-tile" key={item}><span>0{i + 1}</span><strong>{item}</strong><small>পরবর্তী পর্যায়ে যুক্ত হবে</small></div>)}
-      </div>
-    </main>
-  );
-}
+import Link from "next/link";import {redirect} from "next/navigation";import {createSupabaseServerClient} from "@/lib/supabase/server";
+export const metadata={title:"Admin Dashboard"};
+export default async function AdminPage(){const s=await createSupabaseServerClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect("/admin/login");const {data:ok,error}=await s.rpc("is_site_admin");if(error||!ok)return <main className="admin-shell"><h1>Access restricted</h1><p>এই অ্যাকাউন্টে Admin অনুমতি নেই।</p><Link href="/">হোমপেজে ফিরুন</Link></main>;return <main className="admin-shell"><Link className="admin-back" href="/">← ওয়েবসাইটে ফিরে যান</Link><p className="eyebrow">PRIVATE CONTENT STUDIO</p><h1>Admin <em>Dashboard</em></h1><p className="admin-intro">Admin পরিচয় যাচাই হয়েছে।</p><Link className="button button-primary" href="/admin/content">Content Manager ↗</Link></main>}
